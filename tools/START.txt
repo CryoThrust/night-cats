@@ -1,0 +1,12 @@
+晚安猫旅馆　｜　AI 对话练习包
+
+1. 请先解压，双击 learn.html 打开教材。这里可以逐轮复制指令，也能自己练习出题。
+2. 让能读写文件的 AI 编程工具打开本文件夹。用聊天窗口的同学请看教材的附件说明。
+3. 先发这一句话，等它回答，再进入第 2 轮。
+
+我要做一个手机竖屏找猫游戏。先别写代码。请查看 assets/night/ 和 docs/first.jpg，分别指出背景、双眼睁开的猫、熟睡的猫各用哪个文件。请用相对路径回答。看不到文件就告诉我缺哪一个。
+
+素材在 assets/，题目在 levels.js，图鉴在 docs/atlas.jpg。练习包有完整出题表，没有成品游戏代码，index.html 由你和 AI 一起创建。
+试玩 https://oakai.asia/rr-card/guide/night-cats/
+完整源码及 PNG 原图 https://github.com/CryoThrust/night-cats
+本包采用 MIT 许可，分发时请保留 LICENSE。

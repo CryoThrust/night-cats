@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI 做游戏入门教程 · 用 7 轮对话做出 20 关找猫游戏｜绒绒卡铺</title>
+    <meta
+      name="description"
+      content="用原创小游戏素材练习 AI 编程，逐轮学习怎样描述九宫格、目标项、干扰项、关卡配置和点击判定。含 72 张小猫图、20 关出题表与可复制的对话。适合想学习抖音兴趣卡交互的初学者。"
+    />
+    <link rel="canonical" href="https://oakai.asia/rr-card/guide/night-cats/learn.html" />
+    <link rel="icon" href="assets/night/glasses-0.webp" />
+    <meta property="og:image" content="https://oakai.asia/rr-card/guide/night-cats/docs/gameplay.jpg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 76px;
+      }
+      body {
+        margin: 0;
+        color: #382d44;
+        background: #fffaf0;
+        font:
+          16px/1.85 -apple-system,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      main,
+      nav,
+      header {
+        width: min(896px, 92%);
+        margin: auto;
+      }
+      a {
+        color: #683f88;
+        text-underline-offset: 4px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #fffaf0f5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #dbcfbe;
+        font-weight: 700;
+        font-size: 15px;
+        min-height: 54px;
+      }
+      nav a {
+        text-decoration: none;
+        padding: 8px 0;
+      }
+      header {
+        padding: 26px 0 0;
+      }
+      header img,
+      article img {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        display: block;
+      }
+      header p {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+      }
+      button,
+      .link,
+      select {
+        border: 0;
+        border-radius: 12px;
+        font: inherit;
+        font-weight: 650;
+        font-size: 15px;
+        padding: 10px 17px;
+        cursor: pointer;
+        line-height: 1.5;
+      }
+      button,
+      .link {
+        background: #5c3b78;
+        color: white;
+        text-decoration: none;
+      }
+      button:hover,
+      .link:hover {
+        background: #7c508e;
+      }
+      select {
+        background: white;
+        color: #462753;
+        border: 1px solid #d8bfc1;
+        max-width: 100%;
+      }
+      article {
+        margin: 42px 0 60px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.4;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(26px, 4vw, 38px);
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: clamp(20px, 3vw, 25px);
+        margin-top: 46px;
+        border-top: 1px solid #e6d9ca;
+        padding-top: 28px;
+      }
+      p,
+      li {
+        margin: 12px 0;
+      }
+      ul {
+        padding-left: 1.3em;
+      }
+      strong {
+        color: #733c5f;
+      }
+      code {
+        font:
+          0.93em/1.75 ui-monospace,
+          monospace;
+        background: #f2e9dc;
+        border-radius: 4px;
+        padding: 0.13em 0.28em;
+      }
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        padding: 16px;
+        border-radius: 16px;
+        background: #f2e9dc;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+        font: inherit;
+      }
+      blockquote {
+        border-left: 4px solid #dc9462;
+        margin: 18px 0;
+        padding: 1px 18px;
+        background: #fff1df;
+      }
+      .prompt {
+        margin: 18px 0 20px;
+        padding: 20px 22px;
+        background: #f0ebfa;
+        border-radius: 16px;
+      }
+      .prompt pre {
+        background: none;
+        padding: 0;
+        font: inherit;
+        color: #382848;
+      }
+      .prompt button {
+        margin: 14px 0 0;
+      }
+      .scroll {
+        overflow: auto;
+        max-width: 100%;
+      }
+      table {
+        font-size: 15px;
+        min-width: 630px;
+        border-collapse: collapse;
+        width: 100%;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        padding: 10px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid #ebdfd0;
+      }
+      th {
+        color: #fff;
+        background: #4a355a;
+      }
+      #lab {
+        background: #ffe7d1;
+        border-radius: 22px;
+        padding: 24px;
+        margin: 46px 0;
+      }
+      #lab h2 {
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      #lab label {
+        display: grid;
+        font-size: 14px;
+        font-weight: 700;
+        gap: 4px;
+      }
+      #lab .controls {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #example {
+        width: 106px;
+        border-radius: 16px;
+      }
+      #lab .prompt {
+        background: #fffaf2;
+        margin-bottom: 0;
+      }
+      footer {
+        padding: 24px 0 56px;
+        border-top: 1px solid #dbcfbe;
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      details a {
+        display: block;
+        padding: 4px 0;
+      }
+      details {
+        padding: 12px 18px;
+        background: #f5eddc;
+        border-radius: 12px;
+      }
+      @media (max-width: 550px) {
+        nav {
+          font-size: 14px;
+        }
+        body {
+          font-size: 15.5px;
+        }
+        .prompt,
+        #lab {
+          padding: 16px;
+        }
+        #example {
+          width: 75px;
+        }
+        header p {
+          gap: 8px;
+          font-size: 14px;
+        }
+        .link {
+          padding: 10px;
+          font-size: 14px;
+        }
+        header {
+          padding-top: 16px;
+        }
+        article {
+          margin-top: 26px;
+        }
+        button {
+          min-height: 44px;
+        }
+        #lab .controls {
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#01-ai">对话课</a><a href="#lab">自己出题</a><a href="#02-assets">查素材</a
+      ><a href="#03-levels">看关卡</a>
+    </nav>
+    <header>
+      <img src="docs/gameplay.jpg" width="1656" height="920" alt="晚安猫旅馆的第 1、6、14、20 关实机画面" />
+      <p>
+        <a
+          class="link"
+          href="https://github.com/CryoThrust/night-cats/releases/download/v1.0.0/night-cats-starter.zip"
+          >下载练习包</a
+        ><a class="link" href="https://oakai.asia/rr-card/guide/night-cats/#314159">在线试玩</a
+        ><a href="https://github.com/CryoThrust/night-cats">GitHub 完整源码 ↗</a>
+      </p>
+    </header>
+    <main>
+      <details>
+        <summary>按进度跳到某一轮</summary>
+        <div id="chapters"></div>
+      </details>
+      <article id="01-ai"><h1>从 0 到 1，跟 AI 做一款 20 关找猫游戏</h1>
+<p>先完成一个能点的房间。你负责决定<strong>要找谁、点错了会怎样、怎样算过关</strong>，让 AI 把规则写成网页。每轮只发一段，亲手试过再继续。示范对话用于教学，AI 的实际回复可能不同。</p>
+<h2>准备好同一个文件夹</h2>
+<p>解压练习包。用能读写本地文件的 AI 编程工具打开包含 <code>assets</code> 和 <code>levels.js</code> 的那一层。工具只需访问练习文件夹。第一次用聊天窗口也能做，按下面的方法交材料。</p>
+<ul>
+<li><strong>能读文件夹</strong>。直接发下一段。<code>learn.html</code> 是随包教材，保留这个文件。生成的游戏入口叫 <code>index.html</code>。</li>
+<li><strong>只能发附件</strong>。先发 <code>docs/first.jpg</code>、<code>assets/night/scene.webp</code>、<code>awake-0.webp</code>、<code>sleep-0.webp</code>，后两张也在 <code>assets/night/</code>。告诉 AI 保持这三个素材的相对路径。让它按文件名给出完整内容，分别存成同名纯文本文件，放在 <code>assets</code> 旁。第 3 轮再附上 <code>levels.js</code> 的文字和图鉴。你本地保留整个解压包即可。</li>
+<li><strong>看成果</strong>。用电脑浏览器打开新建的 <code>index.html</code>。每轮修改后保存并刷新，做对一轮就备份一份。手机可先访问在线试玩。</li>
+</ul>
+<h2>第 1 轮　先让 AI 认图</h2>
+<p><strong>相对路径</strong>就是从游戏入口出发，沿着文件夹找到一张图的路线。<code>scene.webp</code> 是空旅馆，<code>first.jpg</code> 是摆好房间的效果参考。两张图有不同用途。</p>
+<section class="prompt"><pre><code>我要做一个适合手机竖屏玩的找猫游戏。我是新手，先别写代码。
+请查看 assets/night/ 和 docs/first.jpg，分别指出背景、双眼睁开的猫、熟睡的猫各用哪个文件。用相对路径回答。
+先用一句话复述你理解的玩法，再列出准备新建的文件和每个文件的用途。看不到文件就告诉我缺哪一个，不要虚构文件名。
+</code></pre><button type="button">复制这段话</button></section>
+<p><strong>检查回复</strong>　应该能认出 <code>assets/night/scene.webp</code>、<code>assets/night/awake-0.webp</code>、<code>assets/night/sleep-0.webp</code>。如果它提出把整张截图铺满页面，追问「我需要单独点每只猫。请指出截图里哪些东西应该做成按钮，哪些已经画在底图里」。</p>
+<h2>第 2 轮　做出能点的九宫格</h2>
+<p><strong>目标项</strong>是要找的猫，<strong>干扰项</strong>是其余的猫。先规定各有几只，再打乱位置，就能保证一定有答案。九宫格的每个位置都是独立按钮，按钮覆盖的范围就是<strong>点击热区</strong>。</p>
+<section class="prompt"><pre><code>现在只做第一关。新建 index.html、style.css 和 app.js，使用原生 HTML、CSS、JavaScript。双击 index.html 就能玩，不安装依赖，不连外网。保留教材、素材和 levels.js。
+用 assets/night/scene.webp 做 1080×1800 的等比底图。招牌文字中心是 (540,360)，写“找出唯一醒着的小猫”。从 (99,530) 开始放边长 882 的正方形棋盘，3 行 3 列，格子间隔 16。所有位置跟底图一起缩放。
+固定放 1 张 assets/night/awake-0.webp 和 8 张 assets/night/sleep-0.webp，再打乱位置。每格用独立按钮。点错显示红叉，点对显示对勾和“过关了”，过关后锁定棋盘，提供重玩。请列出改动和我该怎么测试。
+</code></pre><button type="button">复制这段话</button></section>
+<p><strong>动手验收</strong>　数出 9 格。先点熟睡的猫，不能过关。再点醒猫的耳朵和被角，整格都应有效。重玩三次，每局恰好有 1 只醒猫。随机打乱有可能重复位置。</p>
+<p><strong>画面错位时这样追问</strong>　「宽度 320 像素时，最右列压住了木框。请以旅馆容器为定位参照，横向除以 1080、纵向除以 1800，棋盘保持正方形。只改布局，别改判定。给我 320 和 390 两个宽度的结果。」</p>
+<h2>第 3 轮　让一套规则读懂多关</h2>
+<p><strong>关卡配置</strong>是一张出题表。<code>size</code> 表示每边几个格子，<code>prompt</code> 是招牌文字，<code>targets</code> 决定答案，<code>others</code> 指定可以混进来的猫。把关卡放在表里，以后加关只改一处。</p>
+<section class="prompt"><pre><code>读取已有的 levels.js，先接入 LEVELS 的前 10 关。用普通 script 标签先加载 levels.js，再加载 app.js，保留双击运行。不要把关卡复制成 10 个页面。
+用同一个函数按 size 画棋盘。按 targets 逐个放目标，剩余房间只从 others 抽取，配色从 0、1、2 任选，再打乱。路径规则是 assets/主题/动作-配色.webp。第 1 至 5 关用 night，第 6 至 10 关用 berry，底图也要换。左右按看屏幕的人的方向。
+点对后锁住当前关，稍等再进入下一关。加上进度和重玩。说明第 6 关和第 1 关有哪些不同，给我一种临时直达第 6 关的测试方法。
+</code></pre><button type="button">复制这段话</button></section>
+<p><strong>动手验收</strong>　第 5 关是 9 格，第 6 关是 16 格。第 6 关只有屏幕左边的眼睛睁开才算对。快速连点过关的格子，关数只能增加 1。</p>
+<p><strong>如果 AI 新画了猫</strong>　发给它<a href="docs/atlas.jpg">动作图鉴</a>，说「以 <code>POSES</code> 为准。先列出 <code>left</code>、<code>right</code> 在草莓主题各三个真实文件名，再修正图片路径。请保留已有的美术」。</p>
+<h2>第 4 轮　找齐多只，防止同一只算两次</h2>
+<p>这里需要<strong>去重</strong>。两只眼镜猫可以长得完全一样，区分它们靠的是所在格子的编号。用动作名去重会把两只猫当成一只。</p>
+<section class="prompt"><pre><code>接入第 11 至 15 关。第 11 至 13 关用 4×4，第 14、15 关用 5×5，按配置读取，换回星夜背景。
+把每个目标当作一个独立房间，允许 targets 里重复出现同一个动作。用 Set 记录本关已找到的格子编号，在格子上留下对勾，底部显示已找到的数量。重复点已找到的格子不加分、不扣分，找齐后才过关，下一关清空集合。
+给出“连续点同一只”和“点两只外观相同的猫”两个测试的预期结果。
+</code></pre><button type="button">复制这段话</button></section>
+<p><strong>示范对话</strong></p>
+<blockquote>
+<p>你　我在第 11 关点了两只不同的眼镜猫，还是 1/2。你保存的是什么？</p>
+<p>AI　我保存了动作名，两只猫都是 <code>glasses</code>，集合里只有一项。</p>
+<p>你　动作名只负责判断对错。请改成保存格子编号。点第 3 格两次仍是 1/2，再点第 8 格应过关。用这两格都是眼镜猫的测试局验证。</p>
+</blockquote>
+<h2>第 5 轮　让最后五关有顺序</h2>
+<p><strong>当前步骤</strong>就是下一只该点谁。第 16 关先点眼罩，再点圆眼镜。如果先点了眼镜，玩家依然需要在第二步点它。</p>
+<section class="prompt"><pre><code>接入全部 20 关，按每 5 关交替使用两套主题。ordered 为 true 时，以已找到的格子数作为下标，从 targets 取下一个目标。底部告诉玩家下一只找谁。点错顺序不推进，点对一步后清除上一步的红叉，保留已找到的对勾。
+每章结束给一条下一章的规则提示。最后一关完成后显示结算，关数从 LEVELS.length 读取。测试第 16 关的“眼镜、眼罩、眼镜”和第 20 关的完整顺序。
+</code></pre><button type="button">复制这段话</button></section>
+<p><strong>动手验收</strong>　第 16 关的三次点击依次是误点、命中、过关。第 20 关依次找只睁左眼、圆眼镜、只睁右眼、吐舌头。四次都对才结算。</p>
+<p><strong>小屏字太小时这样说</strong>　「在 320 像素宽的手机上，第 20 关招牌太小。请删去箭头两边多余的空格，保留箭头和文字，在两颗星之间尽量放大字号。不要改 <code>targets</code>。再检查第 1 关和第 20 关。」</p>
+<h2>第 6 轮　把什么时候能点、什么时候计时说清楚</h2>
+<p><strong>状态机</strong>就是给游戏列一张规则表。加载时等图片，游玩时计时和接收点击，暂停时等待继续，转场时只换关，结束后只显示成绩。这样玩家就不会因为等图片被多算时间。</p>
+<section class="prompt"><pre><code>把计时和点击判定拆到独立的 engine.js，让我能单独测试规则。区分加载、游玩、暂停、转场、结束五个状态。只有游玩时能点猫和累计用时。切到后台时自动暂停，回来后手动继续。图片失败要能重试。
+同一步点错同一格只罚一次，每次误点加 2 秒。提示只标出当前可点的一格，同一步最多提示一次，加 3 秒。切换主题不能重置题目、已找到的格子、红叉或提示。结束时分开展示实际用时、误点、提示和总用时。
+请用可控制的时间做一项测试，实际游玩 10 秒，暂停 30 秒，误点一次，提示一次，最终应为 15 秒。
+</code></pre><button type="button">复制这段话</button></section>
+<p><strong>动手验收</strong>　点一次提示，切换主题。高亮应该仍在原格，无法在同一步重复扣时。打开暂停面板，等十秒再继续，计时应接着走。</p>
+<h2>第 7 轮　和朋友玩同一道题</h2>
+<p><strong>随机种子</strong>就是可以记下来的题号。同一版本中，题号和关数相同，猫的位置和配色就应该相同。只在开局生成一次题号。要和参考成品完全一样，还要使用相同的随机算法和调用顺序。</p>
+<section class="prompt"><pre><code>生成一个六位题号，写到网址 # 后面。用题号和关卡序号生成每关可复现的布局。所有动作、配色和洗牌都使用这一套带种子的随机数。换皮肤、点提示、暂停不能改变下一关的布局。
+结算提供“再玩同一组”和“换一组题”。网页在线时复制当前网页地址加题号，离线时只复制成绩和题号，复制失败显示可选中的文字。不要上传玩家数据。交付前移除临时跳关入口，列出已实际测试的项目和还没测的项目。
+</code></pre><button type="button">复制这段话</button></section>
+<p><strong>动手验收</strong>　在两个窗口打开你自己做的同一网址，末尾都加 <code>#314159</code>。其中一个窗口用提示，另一个不用。两边第二关的猫仍要一一对应。换题后检查题号是否更新。</p>
+<h2>毕业练习　设计第 21 关</h2>
+<p>先自己说一遍要求，再看下面的示例。试着把「目标」「干扰项」「数量」「过关条件」四个词用在一句话里。</p>
+<section class="prompt"><pre><code>只改 levels.js，在 LEVELS 末尾追加第 21 关。棋盘 5×5，招牌写“找齐三只眼罩猫”。目标是 3 只 mask，干扰项只用 sleep、glasses 和 bow，不限点击顺序。请先给出这一行配置，再写入文件。
+检查原有第 20 关结束后能否进入第 21 关，连续点同一只仍只算一次，找齐 3 只后才结算。若其他文件把总关数写死了，列出位置让我确认。
+</code></pre><button type="button">复制这段话</button></section>
+<p>遇到问题时，按「<strong>哪一关、怎样操作、实际发生了什么、期望怎样、哪些地方别动</strong>」来追问。附上题号和截图，能让下一轮对话更具体。</p>
+<p><a href="#02-assets">素材与坐标</a> · <a href="#03-levels">20 关配置和测试方法</a> · <a href="https://github.com/CryoThrust/night-cats">对照完整源码</a></p>
+</article>
+<article id="02-assets"><h1>素材手册 · 如何把图交给 AI</h1>
+<p>要让 AI 画出第一关，只需给它<a href="docs/first.jpg">第一关参考图</a>、空旅馆底图和两种猫。<code>docs/first.jpg</code> 只用来对齐位置。每只猫都要从 <code>assets/</code> 单独加载，这样点击和换关才有用。</p>
+<p><img src="docs/atlas.jpg" alt="两套主题的 72 张猫咪素材。横向选主题和配色，纵向选动作。"></p>
+<h2>怎样读文件名</h2>
+<p>例如，选草莓主题、圆眼镜、配色 1，路径就是 <code>assets/berry/glasses-1.webp</code>。最后一个数字代表配色，取值 0、1、2。两套主题用同一组动作名，配色编号对应的颜色不同。题目根据动作判断，颜色只影响外观。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>要做什么</th>
+<th>用哪个文件</th>
+<th>交给 AI 的说法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>摆好旅馆</td>
+<td><code>assets/night/scene.webp</code> 或 <code>assets/berry/scene.webp</code></td>
+<td>保持 3∶5 比例，整张显示，不裁掉招牌或底部按钮</td>
+</tr>
+<tr>
+<td>让小猫能点</td>
+<td><code>assets/night/awake-0.webp</code> 等 72 张 288 × 288 的方图</td>
+<td>每格一个按钮，图片铺满按钮，点击整格有效</td>
+</tr>
+<tr>
+<td>换成草莓主题</td>
+<td>将 <code>night/</code> 换为 <code>berry/</code></td>
+<td>只换目录，保留动作名、配色编号和格子编号</td>
+</tr>
+<tr>
+<td>改原图或做封面</td>
+<td>完整仓库的 <code>art/</code></td>
+<td>从 640 × 640 的猫咪 PNG 和 1080 × 1800 的场景 PNG 开始</td>
+</tr>
+</tbody></table></div>
+<p><code>left</code> 和 <code>right</code> 按玩家看屏幕的方向命名。<code>stripe</code> 表示额头只有一条竖纹。<code>hidden</code> 藏起双爪，<code>paw</code> 只露一只爪。题目写「双眼睁开」时，不要把也睁着双眼的眼镜猫当作干扰项。</p>
+<h2>画布坐标</h2>
+<p>原点在左上角，向右是 x，向下是 y。场景原图宽 1080、高 1800。底图里已经画好房屋、灯泡、时钟图标和提示按钮底座。题目、关数、时间、进度和可点击区域由程序叠上去。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>元素</th>
+<th>原图上的位置，单位为像素</th>
+<th>使用方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>题目文字</td>
+<td>中心约 (540, 360)</td>
+<td>文字控制在两颗星之间，最多约 549 宽</td>
+</tr>
+<tr>
+<td>棋盘</td>
+<td>左上 (99, 530)，边长 882</td>
+<td>3、4、5 列分别预留约 16、12、11 的格间距</td>
+</tr>
+<tr>
+<td>进度条</td>
+<td>左上约 (167, 1471)，宽 745</td>
+<td>每五关多留一点间距</td>
+</tr>
+<tr>
+<td>当前关数、计时、提示</td>
+<td>中心依次约 (254, 1624)、(583, 1624)、(818, 1622)</td>
+<td>字和按钮都跟着底图缩放</td>
+</tr>
+<tr>
+<td>操作提示</td>
+<td>中心约 (540, 1738)</td>
+<td>单目标显示规则，多目标显示剩余任务</td>
+</tr>
+</tbody></table></div>
+<p><strong>换算示例</strong>　手机上的旅馆如果宽 360 像素，整张图就缩到三分之一。棋盘左边距约 33 像素，上边距约 177 像素，边长约 294 像素。左右留白时，从旅馆左上角算起。</p>
+<h2>原图与生成脚本</h2>
+<p><a href="https://github.com/CryoThrust/night-cats">完整仓库</a>包含 <code>art/</code> 和 <code>tools/</code>。练习包只包含游戏所需的 WebP 图片。直接玩、换关、改文案都可以跳过生成步骤。</p>
+<p>在仓库根目录执行以下命令会覆盖对应素材。要保留自己的改图，请先备份。猫咪用 Blender 5.1.2 在后台渲染，参数依次为主题、边长、采样数、起始编号、结束编号（不包含）。首次试验可把末尾的 <code>0 36</code> 改成 <code>0 1</code>。</p>
+<pre><code class="language-sh">blender --background --factory-startup --python-exit-code 1 --python tools/portrait.py -- night 640 14 0 36
+blender --background --factory-startup --python-exit-code 1 --python tools/portrait.py -- berry 640 14 0 36
+</code></pre>
+<p>场景脚本需安装 Pillow 和 NumPy，并提供本地有权使用的中文字体。字体文件不随仓库分发。字体集合可用 <code>--index</code> 指定字面编号，用 <code>--latin</code> 另选英文字体。更换字体会影响标题的外观和位置。最后一步从 PNG 生成网页使用的 WebP，需要支持 WebP 的 Pillow。</p>
+<pre><code class="language-sh">python3 tools/scene.py &quot;你的中文字体文件路径.ttf&quot;
+python3 tools/images.py
+</code></pre>
+<p>网页原型的代码、教程与随包原创图片均按 MIT 许可提供。复制或分发时保留 <code>LICENSE</code> 中的版权和许可声明。新增第三方字体、图片或音频需另行确认使用权。</p>
+</article>
+<article id="03-levels"><h1>关卡设计与验证</h1>
+<p>先读一句配置。下面这一关有 16 个房间，2 只猫戴圆眼镜，其他 14 只从眼罩、双眼睁开、只睁右眼中抽取。两只眼镜猫的点击顺序不限。</p>
+<pre><code class="language-js">{ size: 4, prompt: &#39;找齐两只眼镜猫&#39;, targets: [&#39;glasses&#39;, &#39;glasses&#39;], others: [&#39;mask&#39;, &#39;awake&#39;, &#39;right&#39;] }
+</code></pre>
+<ul>
+<li><code>targets</code> 是要放进棋盘的目标清单。同一个动作写两次，就放两只。<code>others</code> 是其余格子允许使用的动作池。</li>
+<li><code>ordered: true</code> 要求按清单顺序点。提前点了后面的目标，等轮到它时仍能点。</li>
+<li>动作名必须在 <code>POSES</code> 中，同时存在两套主题各三个配色。避免文字歧义。例如想找睁着眼的猫，就不要在干扰项里放睁眼的眼镜猫。</li>
+<li>用 <code>LEVELS.length</code> 取得总关数。每五关为一章，章名在 <code>CHAPTERS</code>。只加一关时可以用默认的「自由挑战」。</li>
+</ul>
+<h2>20 关出题表</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="right">关</th>
+<th align="center">棋盘</th>
+<th>招牌文字</th>
+<th>目标动作</th>
+<th>干扰动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="center">3×3</td>
+<td>找出唯一醒着的小猫</td>
+<td>awake</td>
+<td>sleep</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="center">3×3</td>
+<td>谁戴着星星眼罩？</td>
+<td>mask</td>
+<td>sleep、awake</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="center">3×3</td>
+<td>找出戴圆眼镜的小猫</td>
+<td>glasses</td>
+<td>awake、left</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="center">3×3</td>
+<td>谁系了蝴蝶结？</td>
+<td>bow</td>
+<td>sleep、mask、awake</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="center">3×3</td>
+<td>谁在偷偷吐舌头？</td>
+<td>tongue</td>
+<td>sleep、yawn</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td align="center">4×4</td>
+<td>找出只睁左眼的小猫</td>
+<td>left</td>
+<td>right、awake、sleep</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td align="center">4×4</td>
+<td>谁的额头只有一条纹？</td>
+<td>stripe</td>
+<td>sleep、awake、left</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td align="center">4×4</td>
+<td>谁把两只爪都藏了？</td>
+<td>hidden</td>
+<td>paw、sleep、yawn</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td align="center">4×4</td>
+<td>谁在张圆嘴打哈欠？</td>
+<td>yawn</td>
+<td>tongue、left、sleep</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="center">4×4</td>
+<td>找出只露一只爪的猫</td>
+<td>paw</td>
+<td>sleep、hidden、tongue</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td align="center">4×4</td>
+<td>找齐两只眼镜猫</td>
+<td>glasses + glasses</td>
+<td>mask、awake、right</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td align="center">4×4</td>
+<td>找齐两只蝴蝶结猫</td>
+<td>bow + bow</td>
+<td>sleep、mask、glasses、stripe</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td align="center">4×4</td>
+<td>找两只仅睁右眼的猫</td>
+<td>right + right</td>
+<td>left、awake、sleep</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td align="center">5×5</td>
+<td>找齐三只吐舌头的猫</td>
+<td>tongue + tongue + tongue</td>
+<td>yawn、sleep、bow</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td align="center">5×5</td>
+<td>找齐额头一条纹的三只猫</td>
+<td>stripe + stripe + stripe</td>
+<td>left、right、sleep、awake</td>
+</tr>
+<tr>
+<td align="right">16</td>
+<td align="center">4×4</td>
+<td>眼罩 → 圆眼镜</td>
+<td>mask → glasses</td>
+<td>sleep、awake、bow</td>
+</tr>
+<tr>
+<td align="right">17</td>
+<td align="center">4×4</td>
+<td>睁左眼 → 睁右眼</td>
+<td>left → right</td>
+<td>sleep、awake、mask</td>
+</tr>
+<tr>
+<td align="right">18</td>
+<td align="center">5×5</td>
+<td>蝴蝶结 → 眼罩 → 一条纹</td>
+<td>bow → mask → stripe</td>
+<td>sleep、glasses、left、awake</td>
+</tr>
+<tr>
+<td align="right">19</td>
+<td align="center">5×5</td>
+<td>一只爪 → 藏双爪 → 哈欠</td>
+<td>paw → hidden → yawn</td>
+<td>sleep、tongue、bow、right</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td align="center">5×5</td>
+<td>左眼 → 眼镜 → 右眼 → 吐舌</td>
+<td>left → glasses → right → tongue</td>
+<td>awake、sleep、mask、yawn、paw</td>
+</tr>
+</tbody></table></div>
+<h2>给第 21 关出题</h2>
+<p>在 <code>levels.js</code> 的 <code>LEVELS</code> 数组最后一项后加一个英文逗号，再把下面一行放到数组的结束方括号之前。先复制一份原文件，以便恢复。</p>
+<pre><code class="language-js">{ size: 5, prompt: &#39;找齐三只眼罩猫&#39;, targets: [&#39;mask&#39;,&#39;mask&#39;,&#39;mask&#39;], others: [&#39;sleep&#39;,&#39;glasses&#39;,&#39;bow&#39;] }
+</code></pre>
+<p>验收时，先确认开局显示「第 1 / 21 关」。要单独试新关，让 AI 在临时副本的 <code>levels.js</code> 末尾增加 <code>LEVELS.splice(0, LEVELS.length - 1)</code>，让游戏和界面都只读最后一关。试完删除这行，完整走一次第 20 关到第 21 关的转场。</p>
+<h2>参考实现如何分工</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>分工</th>
+<th>修改后怎么验证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>levels.js</code></td>
+<td>动作名、章名和关卡数据</td>
+<td>目标数量正确，题面与图片一致</td>
+</tr>
+<tr>
+<td><code>engine.js</code></td>
+<td>排列房间、判定点击、计时与记录罚时</td>
+<td>在完整源码根目录执行 <code>node tests/engine.cjs</code></td>
+</tr>
+<tr>
+<td><code>index.html</code>、<code>style.css</code></td>
+<td>底图、按钮、布局与动画</td>
+<td>320 像素宽时无横向滚动，题目留在两颗星之间</td>
+</tr>
+<tr>
+<td><code>app.js</code></td>
+<td>读取图片、绘制棋盘、暂停、重玩、成绩与分享</td>
+<td>换皮肤不换题，后台恢复后需要手动继续</td>
+</tr>
+</tbody></table></div>
+<p>引擎使用毫秒。<code>create(levels, seed)</code> 建立一局。<code>start(now)</code> 开始或继续，<code>pause(now)</code> 暂停，<code>tap(i, now)</code> 处理从 0 开始的格子编号，<code>hint()</code> 返回提示位置或 -1，<code>advance()</code> 只允许在过关后调用。<code>snapshot(now)</code> 供界面读取当前进度。总用时等于实际游玩毫秒数加上误点次数 × 2000 和提示次数 × 3000。</p>
+<h2>报错时怎样复现</h2>
+<p>在相同版本打开 <a href="https://oakai.asia/rr-card/guide/night-cats/#314159">题号 314159</a>，第一关的醒猫在第二行第一列。题号固定布局，不保存进度。分享参考成品的挑战链接会打开绒绒卡铺的网页。自行部署时，将 <code>app.js</code> 的 <code>baseURL</code> 和 <code>index.html</code> 的网页元数据改成自己的地址。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>期望结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同一步连点同一个错误房间两次，再换主题</td>
+<td>只加 2 秒，红叉保留</td>
+</tr>
+<tr>
+<td>用提示，暂停，等 10 秒再继续</td>
+<td>提示仍在，只加 3 秒，暂停期间计时不动</td>
+</tr>
+<tr>
+<td>第 11 关连点同一只眼镜猫</td>
+<td>停在 1/2，点击另一只才过关</td>
+</tr>
+<tr>
+<td>第 16 关先点眼镜，再点眼罩，最后再点眼镜</td>
+<td>仅第一次误点，最终可以过关</td>
+</tr>
+<tr>
+<td>第 20 关通关后选「再玩同一组」</td>
+<td>返回第一关，位置相同，误点和提示归零</td>
+</tr>
+</tbody></table></div>
+<p><a href="#01-ai">回到对话课</a> · <a href="#02-assets">核对图片</a></p>
+</article>
+      <section id="lab">
+        <h2>自己出题，练习把想法说清楚</h2>
+        <p>
+          假设你已经做完 20 关。选一种小猫，观察下方给 AI
+          的话如何变化。你可以直接复制，也可以试着改写成自己的说法。
+        </p>
+        <div class="controls">
+          <img id="example" alt="目标猫示意图" src="assets/night/mask-0.webp" />
+          <label>目标动作<select id="pose"></select></label>
+          <label
+            >目标数量<select id="quantity">
+              <option>1</option>
+              <option>2</option>
+              <option selected>3</option>
+            </select></label
+          >
+          <label
+            >棋盘大小<select id="size">
+              <option value="3">3 × 3</option>
+              <option value="4">4 × 4</option>
+              <option value="5" selected>5 × 5</option>
+            </select></label
+          >
+        </div>
+        <div class="prompt">
+          <pre aria-live="polite" id="output"></pre>
+          <button type="button">复制出题要求</button>
+        </div>
+      </section>
+      <footer>
+        绒绒卡铺 · 非官方网页教学示例 · MIT 许可　<a href="https://oakai.asia/rr-card/guide/"
+          >更多兴趣卡制作指南</a
+        >
+      </footer>
+    </main>
+    <script src="levels.js"></script>
+    <script>
+      const byId = (id) => document.getElementById(id)
+      const course = byId('01-ai')
+      course.after(byId('lab'))
+      course.querySelectorAll('h2').forEach((heading, i) => {
+        heading.id = 'lesson-' + i
+        const a = document.createElement('a')
+        a.href = '#' + heading.id
+        a.textContent = heading.textContent
+        a.onclick = () => {
+          document.querySelector('details').open = false
+        }
+        byId('chapters').append(a)
+      })
+      for (const btn of document.querySelectorAll('.prompt button')) {
+        const label = btn.textContent
+        let timer
+        btn.onclick = async () => {
+          const box = btn.previousElementSibling
+          try {
+            await navigator.clipboard.writeText(box.textContent.trim())
+            btn.textContent = '已复制'
+          } catch {
+            const range = document.createRange()
+            range.selectNodeContents(box)
+            const selection = window.getSelection()
+            selection.removeAllRanges()
+            selection.addRange(range)
+            btn.textContent = '已选中文字，请手动复制'
+          }
+          clearTimeout(timer)
+          timer = setTimeout(() => (btn.textContent = label), 2500)
+        }
+      }
+      const options = [
+        'mask',
+        'glasses',
+        'bow',
+        'hidden',
+        'paw',
+        'yawn',
+        'stripe',
+        'left',
+        'right',
+        'tongue',
+        'awake',
+      ]
+      for (const key of options) byId('pose').add(new Option(POSES[key], key))
+      function update() {
+        const key = byId('pose').value,
+          count = Number(byId('quantity').value),
+          size = Number(byId('size').value)
+        const other =
+          key === 'awake'
+            ? ['sleep', 'mask', 'bow']
+            : key === 'mask'
+              ? ['sleep', 'glasses', 'bow']
+              : ['sleep', 'awake', 'mask']
+        const desc = POSES[key],
+          num = ['', '一', '两', '三'][count]
+        byId('example').src = `assets/night/${key}-0.webp`
+        byId('output').textContent =
+          `请只改 levels.js，在 LEVELS 末尾增加第 21 关。棋盘 ${size}×${size}，招牌写“找${count === 1 ? '出' : '齐'}${num}只${desc}的猫”。\n目标动作是 ${key}，在 targets 中放 ${count} 次。参考图为 assets/night/${key}-0.webp，三种配色都可以。其余 ${size * size - count} 个格子只能从 ${other.join('、')} 里选。\n${count === 1 ? '点中唯一目标才过关。' : `不限顺序，连续点击同一只只算一次，找齐 ${count} 只才过关。`}请告诉我如何核对目标数量，并确认前 20 关保持原样。`
+      }
+      byId('lab').addEventListener('change', update)
+      update()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AI 做游戏入门教程 · 用 7 轮对话做出 20 关找猫游戏｜绒绒卡铺</title>
+    <meta
+      name="description"
+      content="用原创小游戏素材练习 AI 编程，逐轮学习怎样描述九宫格、目标项、干扰项、关卡配置和点击判定。含 72 张小猫图、20 关出题表与可复制的对话。适合想学习抖音兴趣卡交互的初学者。"
+    />
+    <link rel="canonical" href="https://oakai.asia/rr-card/guide/night-cats/learn.html" />
+    <link rel="icon" href="assets/night/glasses-0.webp" />
+    <meta property="og:image" content="https://oakai.asia/rr-card/guide/night-cats/docs/gameplay.jpg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 76px;
+      }
+      body {
+        margin: 0;
+        color: #382d44;
+        background: #fffaf0;
+        font:
+          16px/1.85 -apple-system,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      main,
+      nav,
+      header {
+        width: min(896px, 92%);
+        margin: auto;
+      }
+      a {
+        color: #683f88;
+        text-underline-offset: 4px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #fffaf0f5;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #dbcfbe;
+        font-weight: 700;
+        font-size: 15px;
+        min-height: 54px;
+      }
+      nav a {
+        text-decoration: none;
+        padding: 8px 0;
+      }
+      header {
+        padding: 26px 0 0;
+      }
+      header img,
+      article img {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        display: block;
+      }
+      header p {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+      }
+      button,
+      .link,
+      select {
+        border: 0;
+        border-radius: 12px;
+        font: inherit;
+        font-weight: 650;
+        font-size: 15px;
+        padding: 10px 17px;
+        cursor: pointer;
+        line-height: 1.5;
+      }
+      button,
+      .link {
+        background: #5c3b78;
+        color: white;
+        text-decoration: none;
+      }
+      button:hover,
+      .link:hover {
+        background: #7c508e;
+      }
+      select {
+        background: white;
+        color: #462753;
+        border: 1px solid #d8bfc1;
+        max-width: 100%;
+      }
+      article {
+        margin: 42px 0 60px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.4;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(26px, 4vw, 38px);
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        font-size: clamp(20px, 3vw, 25px);
+        margin-top: 46px;
+        border-top: 1px solid #e6d9ca;
+        padding-top: 28px;
+      }
+      p,
+      li {
+        margin: 12px 0;
+      }
+      ul {
+        padding-left: 1.3em;
+      }
+      strong {
+        color: #733c5f;
+      }
+      code {
+        font:
+          0.93em/1.75 ui-monospace,
+          monospace;
+        background: #f2e9dc;
+        border-radius: 4px;
+        padding: 0.13em 0.28em;
+      }
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-break: break-word;
+        padding: 16px;
+        border-radius: 16px;
+        background: #f2e9dc;
+      }
+      pre code {
+        background: none;
+        padding: 0;
+        font: inherit;
+      }
+      blockquote {
+        border-left: 4px solid #dc9462;
+        margin: 18px 0;
+        padding: 1px 18px;
+        background: #fff1df;
+      }
+      .prompt {
+        margin: 18px 0 20px;
+        padding: 20px 22px;
+        background: #f0ebfa;
+        border-radius: 16px;
+      }
+      .prompt pre {
+        background: none;
+        padding: 0;
+        font: inherit;
+        color: #382848;
+      }
+      .prompt button {
+        margin: 14px 0 0;
+      }
+      .scroll {
+        overflow: auto;
+        max-width: 100%;
+      }
+      table {
+        font-size: 15px;
+        min-width: 630px;
+        border-collapse: collapse;
+        width: 100%;
+        background: #fffdf8;
+      }
+      th,
+      td {
+        padding: 10px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid #ebdfd0;
+      }
+      th {
+        color: #fff;
+        background: #4a355a;
+      }
+      #lab {
+        background: #ffe7d1;
+        border-radius: 22px;
+        padding: 24px;
+        margin: 46px 0;
+      }
+      #lab h2 {
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      #lab label {
+        display: grid;
+        font-size: 14px;
+        font-weight: 700;
+        gap: 4px;
+      }
+      #lab .controls {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #example {
+        width: 106px;
+        border-radius: 16px;
+      }
+      #lab .prompt {
+        background: #fffaf2;
+        margin-bottom: 0;
+      }
+      footer {
+        padding: 24px 0 56px;
+        border-top: 1px solid #dbcfbe;
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      details a {
+        display: block;
+        padding: 4px 0;
+      }
+      details {
+        padding: 12px 18px;
+        background: #f5eddc;
+        border-radius: 12px;
+      }
+      @media (max-width: 550px) {
+        nav {
+          font-size: 14px;
+        }
+        body {
+          font-size: 15.5px;
+        }
+        .prompt,
+        #lab {
+          padding: 16px;
+        }
+        #example {
+          width: 75px;
+        }
+        header p {
+          gap: 8px;
+          font-size: 14px;
+        }
+        .link {
+          padding: 10px;
+          font-size: 14px;
+        }
+        header {
+          padding-top: 16px;
+        }
+        article {
+          margin-top: 26px;
+        }
+        button {
+          min-height: 44px;
+        }
+        #lab .controls {
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#01-ai">对话课</a><a href="#lab">自己出题</a><a href="#02-assets">查素材</a
+      ><a href="#03-levels">看关卡</a>
+    </nav>
+    <header>
+      <img src="docs/gameplay.jpg" width="1656" height="920" alt="晚安猫旅馆的第 1、6、14、20 关实机画面" />
+      <p>
+        <a
+          class="link"
+          href="https://github.com/CryoThrust/night-cats/releases/download/v1.0.0/night-cats-starter.zip"
+          >下载练习包</a
+        ><a class="link" href="https://oakai.asia/rr-card/guide/night-cats/#314159">在线试玩</a
+        ><a href="https://github.com/CryoThrust/night-cats">GitHub 完整源码 ↗</a>
+      </p>
+    </header>
+    <main>
+      <details>
+        <summary>按进度跳到某一轮</summary>
+        <div id="chapters"></div>
+      </details>
+      <!-- lessons -->
+      <section id="lab">
+        <h2>自己出题，练习把想法说清楚</h2>
+        <p>
+          假设你已经做完 20 关。选一种小猫，观察下方给 AI
+          的话如何变化。你可以直接复制，也可以试着改写成自己的说法。
+        </p>
+        <div class="controls">
+          <img id="example" alt="目标猫示意图" src="assets/night/mask-0.webp" />
+          <label>目标动作<select id="pose"></select></label>
+          <label
+            >目标数量<select id="quantity">
+              <option>1</option>
+              <option>2</option>
+              <option selected>3</option>
+            </select></label
+          >
+          <label
+            >棋盘大小<select id="size">
+              <option value="3">3 × 3</option>
+              <option value="4">4 × 4</option>
+              <option value="5" selected>5 × 5</option>
+            </select></label
+          >
+        </div>
+        <div class="prompt">
+          <pre aria-live="polite" id="output"></pre>
+          <button type="button">复制出题要求</button>
+        </div>
+      </section>
+      <footer>
+        绒绒卡铺 · 非官方网页教学示例 · MIT 许可　<a href="https://oakai.asia/rr-card/guide/"
+          >更多兴趣卡制作指南</a
+        >
+      </footer>
+    </main>
+    <script src="levels.js"></script>
+    <script>
+      const byId = (id) => document.getElementById(id)
+      const course = byId('01-ai')
+      course.after(byId('lab'))
+      course.querySelectorAll('h2').forEach((heading, i) => {
+        heading.id = 'lesson-' + i
+        const a = document.createElement('a')
+        a.href = '#' + heading.id
+        a.textContent = heading.textContent
+        a.onclick = () => {
+          document.querySelector('details').open = false
+        }
+        byId('chapters').append(a)
+      })
+      for (const btn of document.querySelectorAll('.prompt button')) {
+        const label = btn.textContent
+        let timer
+        btn.onclick = async () => {
+          const box = btn.previousElementSibling
+          try {
+            await navigator.clipboard.writeText(box.textContent.trim())
+            btn.textContent = '已复制'
+          } catch {
+            const range = document.createRange()
+            range.selectNodeContents(box)
+            const selection = window.getSelection()
+            selection.removeAllRanges()
+            selection.addRange(range)
+            btn.textContent = '已选中文字，请手动复制'
+          }
+          clearTimeout(timer)
+          timer = setTimeout(() => (btn.textContent = label), 2500)
+        }
+      }
+      const options = [
+        'mask',
+        'glasses',
+        'bow',
+        'hidden',
+        'paw',
+        'yawn',
+        'stripe',
+        'left',
+        'right',
+        'tongue',
+        'awake',
+      ]
+      for (const key of options) byId('pose').add(new Option(POSES[key], key))
+      function update() {
+        const key = byId('pose').value,
+          count = Number(byId('quantity').value),
+          size = Number(byId('size').value)
+        const other =
+          key === 'awake'
+            ? ['sleep', 'mask', 'bow']
+            : key === 'mask'
+              ? ['sleep', 'glasses', 'bow']
+              : ['sleep', 'awake', 'mask']
+        const desc = POSES[key],
+          num = ['', '一', '两', '三'][count]
+        byId('example').src = `assets/night/${key}-0.webp`
+        byId('output').textContent =
+          `请只改 levels.js，在 LEVELS 末尾增加第 21 关。棋盘 ${size}×${size}，招牌写“找${count === 1 ? '出' : '齐'}${num}只${desc}的猫”。\n目标动作是 ${key}，在 targets 中放 ${count} 次。参考图为 assets/night/${key}-0.webp，三种配色都可以。其余 ${size * size - count} 个格子只能从 ${other.join('、')} 里选。\n${count === 1 ? '点中唯一目标才过关。' : `不限顺序，连续点击同一只只算一次，找齐 ${count} 只才过关。`}请告诉我如何核对目标数量，并确认前 20 关保持原样。`
+      }
+      byId('lab').addEventListener('change', update)
+      update()
+    </script>
+  </body>
+</html>

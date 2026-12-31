@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta
+      name="description"
+      content="在星夜和草莓旅馆里，找出醒着的小猫。20 关眼力挑战，支持同题重玩和离线游玩。"
+    />
+    <title>晚安猫旅馆 · 20 关眼力挑战</title>
+    <link rel="canonical" href="https://oakai.asia/rr-card/guide/night-cats/" />
+    <meta property="og:title" content="晚安猫旅馆 · 20 关眼力挑战" />
+    <meta
+      property="og:description"
+      content="找到藏在房间里的小猫，再用免费素材和 AI 对话教程做出自己的关卡。"
+    />
+    <meta property="og:image" content="https://oakai.asia/rr-card/guide/night-cats/docs/gameplay.jpg" />
+    <link rel="icon" href="assets/night/awake-0.webp" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="night">
+    <main id="game" aria-label="晚安猫旅馆">
+      <img id="scene" alt="" draggable="false" src="assets/night/scene.webp" />
+      <h1 class="sr">晚安猫旅馆</h1>
+      <button id="menu" class="top" aria-label="暂停与规则">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="5" y="4" width="5" height="16" rx="2" />
+          <rect x="14" y="4" width="5" height="16" rx="2" />
+        </svg>
+      </button>
+      <button id="theme" class="top" aria-label="切换到草莓旅馆">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 2 7 4 2 9l4 4 2-2v10h9V11l2 2 3-4-5-5-2-1q-3 6-6 0Z" />
+        </svg>
+      </button>
+      <h2 id="task" aria-live="polite">准备房间中…</h2>
+      <div id="board" role="group" aria-label="选择小猫"></div>
+      <div id="progress" aria-hidden="true"></div>
+      <div id="step"></div>
+      <output id="timer" aria-live="off">0.0s</output>
+      <button id="hint">提示 +3s</button>
+      <p id="guide" aria-live="polite"></p>
+      <div id="toast" role="status"></div>
+      <dialog id="panel" aria-labelledby="panelTitle">
+        <img id="mascot" alt="" /><span id="caption"></span>
+        <h2 id="panelTitle"></h2>
+        <div id="info"></div>
+        <div id="actions"></div>
+        <textarea id="copybox" hidden readonly aria-label="同题挑战文字"></textarea>
+        <a id="learn" href="learn.html" target="_blank" rel="noopener noreferrer" hidden
+          >跟 AI 做同款 · 教程与素材 ↗</a
+        >
+      </dialog>
+    </main>
+    <script src="levels.js"></script>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
