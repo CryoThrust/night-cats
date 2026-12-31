@@ -1,6 +1,8 @@
 # 晚安猫旅馆 · 从 0 到 1 用 AI 做一款 20 关找猫游戏
 
-想学抖音兴趣卡怎么做，可以先从一个能在手机浏览器里玩的交互原型开始。这里提供一套零基础 AI 编程教程、两套原创游戏素材和完整的 HTML5 找不同小游戏源码。你将练习如何向 AI 描述玩法、检查它写的代码，再给自己的游戏加一关。
+> 这是[《抖音兴趣卡与抖音小站 · 从 0 到 1》](https://github.com/CryoThrust/douyin-interest-card-station)的 **B 路线实战**。刚入门可以先学[如何跟 AI 对话](https://oakai.asia/rr-card/guide/#talk)，做完网页再读[抖音小站预览与打包](https://oakai.asia/rr-card/guide/#b2)。
+
+想做抖音小站互动内容，可以先从一个能在手机浏览器里玩的交互原型开始。这里提供一套零基础 AI 编程教程、两套原创游戏素材和完整的 HTML5 找不同小游戏源码。你将练习如何向 AI 描述玩法、检查它写的代码，再给自己的游戏加一关。
 
 **[在线试玩 20 关](https://oakai.asia/rr-card/guide/night-cats/#314159)**　·　**[打开 AI 对话课](https://oakai.asia/rr-card/guide/night-cats/learn.html)**　·　[下载练习包](https://github.com/CryoThrust/night-cats/releases/download/v1.0.0/night-cats-starter.zip)　·　[下载完整源码与原图](https://github.com/CryoThrust/night-cats/archive/refs/heads/main.zip)
 
@@ -58,6 +60,6 @@ python3 tools/pack.py
 
 ## 项目范围与许可
 
-本项目由[绒绒卡铺](https://oakai.asia/rr-card/guide/)维护，是非官方网页教学示例。它演示兴趣卡常用的点击交互、状态管理与关卡设计，尚未接入抖音平台或做抖音真机验证。平台工程的概念可继续阅读另一个示例的[抖音兴趣卡适配指南](https://github.com/CryoThrust/three-star-letter/blob/main/docs/03-douyin.md)。
+本项目由[绒绒卡铺](https://oakai.asia/rr-card/guide/)维护，是非官方网页教学示例。它演示点击交互、状态管理与关卡设计，尚未接入抖音平台或做抖音真机验证。平台工程的概念可继续阅读另一个示例的[抖音兴趣卡适配指南](https://github.com/CryoThrust/three-star-letter/blob/main/docs/03-douyin.md)。
 
 本仓库的原创代码、教程和随附图片使用 [MIT 许可](LICENSE)。复制或分发时请保留版权声明和许可全文。自行部署时请按[配置说明](docs/03-levels.md)修改分享地址。
